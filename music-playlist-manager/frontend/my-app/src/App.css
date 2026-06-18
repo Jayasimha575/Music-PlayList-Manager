@@ -1,0 +1,173 @@
+/* ---- Page setup ---- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f5f7;
+  color: #1f2330;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.app-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 28px;
+}
+
+/* ---- Create playlist box ---- */
+.create-playlist-box {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.create-playlist-box input {
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+}
+
+/* ---- Inputs & buttons (shared style) ---- */
+input[type="text"] {
+  padding: 10px 14px;
+  border: 1px solid #d8dae0;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #6c5ce7;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #6c5ce7;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+button:hover {
+  background: #5b4bd1;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ---- Feedback message ---- */
+.message {
+  text-align: center;
+  background: #fff3cd;
+  color: #7a5c00;
+  border: 1px solid #ffe69c;
+  border-radius: 8px;
+  padding: 10px 14px;
+  max-width: 480px;
+  margin: 0 auto 20px;
+  font-size: 0.9rem;
+}
+
+/* ---- Playlist grid & cards ---- */
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.playlist-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-name {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #f0f0f5;
+  padding-bottom: 10px;
+}
+
+/* ---- Song list ---- */
+.song-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  flex-grow: 1;
+  min-height: 30px;
+}
+
+.song-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8f8fb;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+}
+
+.remove-button {
+  background: #ff6b6b;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.remove-button:hover {
+  background: #e85555;
+}
+
+/* ---- Add song box (inside each card) ---- */
+.add-song-box {
+  display: flex;
+  gap: 8px;
+}
+
+.add-song-box input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Empty states ---- */
+.empty-state {
+  text-align: center;
+  color: #8a8d97;
+  grid-column: 1 / -1;
+  margin-top: 20px;
+}
+
+.empty-state-small {
+  color: #aaadb5;
+  font-size: 0.85rem;
+  padding: 6px 0;
+}
+
+/* ---- Responsive tweak for small screens ---- */
+@media (max-width: 480px) {
+  .create-playlist-box {
+    flex-direction: column;
+  }
+  .create-playlist-box input {
+    max-width: 100%;
+  }
+}
